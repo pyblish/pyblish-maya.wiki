@@ -48,4 +48,4 @@ $ setx PYTHONPATH=%PYTHONPATH%;c:/github/pyblish-maya
 $ setx PYTHONPATH=%PYTHONPATH%;c:/github/pyblish-maya/pyblish_maya/pythonpath
 ```
 
-### [[Next - Making your first Plugin >>>|making-your-first-publish]]
+### [[Next - Making your first Publish >>>|making-your-first-publish]]
