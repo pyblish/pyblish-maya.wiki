@@ -1,3 +1,5 @@
+[[/images/maya-banner.jpg]]
+
 This guide is about installing the developer version of Pyblish, and how to get it up and running with the integration for Autodesk Maya.
 
 Before we start, here's what you'll need:
