@@ -3,7 +3,8 @@
 This guide is about installing the developer version of Pyblish, and how to get it up and running with the integration for Autodesk Maya.
 
 Before we start, here's what you'll need:
-- Python 2.7
+
+- Autodesk Maya 2014 or newer
 - Git
 
 ### Installing the core library
