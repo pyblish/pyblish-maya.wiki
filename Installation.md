@@ -9,7 +9,7 @@ Before we start, here's what you'll need:
 
 ### Installing the core library
 
-Via the command-line, browse to a directory in which you'd like to install Pyblish and run the following command:
+The integration runs on-top of the main Pyblish Python library which we can install via the command-line. Browse to a directory in which you'd like to install Pyblish and run the following command:
 
 ```bash
 $ cd github
