@@ -2,6 +2,6 @@ Language, software and platform agnostic, feature film-strength quality assuranc
 
 **Table of contents**
 
-- Tutorial
- - Installation
- - Creating your first plugin
+- [[Tutorial|tutorial]]
+ - [[Installation|installation]]
+ - [[Creating your first plugin|creating-your-first-plugin]]
