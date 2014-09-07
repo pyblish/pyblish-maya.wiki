@@ -14,7 +14,7 @@ Or type the following in your script editor.
 
 ```python
 from maya import cmds
-cmds.polyCube(name='myCube_GEO')
+cmds.polyCube(name='myCube')
 ```
 
 # Select it
@@ -34,10 +34,10 @@ Or, type the following:
 cmds.sets(name='MyCube')
 ```
 
-If you didn't have `myCube_GEO` selected when you created the set, make sure to add it to the set, either by dragging-and-dropping or by typing:
+If you didn't have `myCube` selected when you created the set, make sure to add it to the set, either by dragging-and-dropping or by typing:
 
 ```python
-cmds.sets('myCube_GEO', addElement='MyCube')
+cmds.sets('myCube', addElement='MyCube')
 ```
 
 # Make it publishable
@@ -97,6 +97,19 @@ import pyblish.main
 pyblish.main.publish_all()
 ```
 
+**Error!**
+
+```python
+# Error:
+# ValueError: The following nodes were misnamed
+# 	myCube
+```
+
+Uh-oh. It looks like our Cube wasn't named according to the naming conventions. Let's try and remedy this. Currently, the naming convention is for everything you publish to always have a three-letter extension.
+
+1. Rename `myCube` to `myCube_GEO`
+2. Re-run the publish
+
 If everything went as it should, you should see a message in your script editor.
 
 ```bash
@@ -139,18 +152,26 @@ As mentioned earlier, Pyblish is a Framework. This means that very little is sup
 
 > If there are no defaults, then how did it know to do all of the above?
 
-In a nutshell, because we've included a few plugins to do basic things, like getting you though this tutorial. To understand more about how the plugins work, let's first have a look at the process in which Pyblish performs a publish.
+In a nutshell, because we've included a few plugins to do basic things, like getting you though this tutorial. 
+
+> Aren't those defaults then?
+
+Not quite. To better understand why this is, let's have a look at how Pyblish works.
 
 - [The Pyblish Process][process]
 
-> Ok, so by storing `myCube_OBJ` in the `MyCube` selection set, we expose it to the Selection step of the process?
+### 5 minutes later
 
-Exactly! One of the plugins included in this release is `select_object_set.py` which looks at your Maya scene for any object set with the attributes we added above.
+> Ok, so by putting `myCube_OBJ` in the `MyCube` selection set, we expose it to the Selection step of the process?
+
+Exactly! One of the plugins included in this release is called `select_object_set.py` which looks at your Maya scene for any object set with the attributes we added above.
 
 ```yaml
 publishable (bool): True
 family (string): "demo.model"
 ```
+
+It then collects all of the content of this selection set and passed it on to the next process, validation.
 
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
 
