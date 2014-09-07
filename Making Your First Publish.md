@@ -1,3 +1,5 @@
+![](https://i.chzbgr.com/maxW500/5489622016/hC7E5169C/)
+
 > This guide assumes you've got a freshly installed version of Maya and that you haven't changed it's project directory.
 
 By the end of this page, sir, *you* will have made your first publish. Just follow these steps one by one and we'll take you through how to make it happen.
@@ -192,4 +194,3 @@ family (string): "demo.model"
 It then collects all of the content of this selection set and passed it on to the next process, validation.
 
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
-
