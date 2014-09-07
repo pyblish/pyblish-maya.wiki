@@ -4,7 +4,7 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
 
 # Create something
 
-How about a cube, 1 cubic-meter in size.
+How about a cube.
 
 1. In your `Create` menu
 2. Click `Polygon Primitives`
