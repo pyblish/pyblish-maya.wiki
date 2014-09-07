@@ -2,7 +2,7 @@
 
 This guide is about installing the developer version of Pyblish, and how to get it up and running with the integration for Autodesk Maya.
 
-> Currently, Pyblish only works with Maya 2014 and upwards due to an implementation detail of Pyblish. We intend to get this sorted out so as to make Pyblish compatible with any Maya versions featuring support for Python.
+> Currently, Pyblish only works with Maya 2014 and upwards.
 
 ### Installing Pyblish for Maya
 
