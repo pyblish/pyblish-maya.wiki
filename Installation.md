@@ -9,12 +9,10 @@
 $ pip install pyblish-maya
 ```
 
-Until we've found a good way of including this next step into the installation via `pip`, there is one more thing you need to do before you can run Pyblish from within Maya. 
-
-Add the path to "pythonpath" to your PYTHONPATH environment variable.
+This next step is a little technical, but we're working on finding a more comfortable way of doing this for you. If you have any ideas, do contact us, but for now, we'll need you to add the path to a directory within the installation of Pyblish for Maya called `pythonpath` to your PYTHONPATH environment variable.
 
 ```bash
-# For example
+# For example..
 $ setx PYTHONPATH=%PYTHONPATH%;c:\Python27\Lib\site-packages\pyblish_maya\pythonpath
 ```
 
