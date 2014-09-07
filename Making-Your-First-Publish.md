@@ -121,9 +121,14 @@ pyblish.main: Finished successfully
 
 # Dissection
 
-Ok, let's back up a second and reflect on what happened.
+Ok, let's back up a second and reflect on what happened. There are a couple of questions left unanswered from running your first publish above.
 
-You'll notice that you've now got a new folder in your project directory.
+- Where did the publish go?
+- Where did the naming convention come from?
+- Why did we have to add the two attributes, `publishable` and `family`?
+- Why did we have to put `myCube` into a selection set?
+
+All of these will be answered shortly. Let's start from the top. If you look within your project directory, you'll notice that you've now got a new folder called `published`.
 
 ```
 C:\Users\marcus\Documents\maya\projects\default\published
@@ -148,7 +153,9 @@ Well, the answer lies in the plugins.
 
 ### The Power of Plugins
 
-As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
+As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. 
+
+> The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
 
 > If there are no defaults, then how did it know to do all of the above?
 
