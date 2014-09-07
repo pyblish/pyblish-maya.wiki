@@ -34,6 +34,12 @@ Or, type the following:
 cmds.sets(name='MyCube')
 ```
 
+If you didn't have `myCube` selected when you created the set, make sure to add it to the set, either by dragging-and-dropping or by typing:
+
+```python
+cmds.sets('myCube_GEO', addElement='MyCube')
+```
+
 # Make it publishable
 
 For Pyblish to know that *this* is what you would like to Publish, and nothing else, we need to tag the selection set. To tag it, add the following attributes and values.
