@@ -34,7 +34,7 @@ Or, type the following:
 cmds.sets(name='MyCube')
 ```
 
-If you didn't have `myCube` selected when you created the set, make sure to add it to the set, either by dragging-and-dropping or by typing:
+If you didn't have `myCube_GEO` selected when you created the set, make sure to add it to the set, either by dragging-and-dropping or by typing:
 
 ```python
 cmds.sets('myCube_GEO', addElement='MyCube')
