@@ -19,7 +19,7 @@ cmds.polyCube(name='myCube_GEO')
 
 # Select it
 
-*Select* is an important keyword in Pyblish. We'll get back to exactly what this means in more detail later, but for now all you need to know is that *selecting* Pyblish means to specify what you would like to have published.
+*Select* is an important keyword in Pyblish. We'll get back to exactly what this means in more detail later, but for now all you need to know is that *selecting* in Pyblish means to specify what you would like to have published.
 
 To select your cube, add it to a selection set.
 
