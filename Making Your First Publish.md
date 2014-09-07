@@ -63,7 +63,6 @@ You can add it by going to your [Channel Box][chan].
 Or type the following:
 
 ```python
-selection = cmds.ls(sl=1)
 cmds.addAttr('MyCube', at='boolean', longName='publishable')
 cmds.addAttr('MyCube', dt='string', longName='family')
 ```
