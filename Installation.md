@@ -21,6 +21,6 @@ http://www.computerhope.com/issues/ch000549.htm
 
 # Epilogue
 
-And that's it! Let's go ahead and learn Pyblish by example by publishing something from Maya.
+And that's it! Let's go ahead and learn Pyblish publishing something from Maya.
 
 ### [[Making your first publish >>>|making-your-first-publish]]
