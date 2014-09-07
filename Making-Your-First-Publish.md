@@ -1,6 +1,6 @@
 > This guide assumes you've got a freshly installed version of Maya and that you haven't changed it's project directory.
 
-By the end of this page, sir, *you* will have made your first publish. Just follow these steps, one by one, and we'll take you through how to make it happen.
+By the end of this page, sir, *you* will have made your first publish. Just follow these steps one by one and we'll take you through how to make it happen.
 
 # Create something
 
