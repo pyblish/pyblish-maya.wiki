@@ -134,12 +134,19 @@ pyblish.main: Finished successfully
 
 Ok, let's back up a second and reflect on what happened. There are a couple of questions left unanswered from running your first publish above.
 
-- Where did the publish go?
-- Where did the naming convention come from?
-- Why did we have to add the two attributes, `publishable` and `family`?
-- Why did we have to put `myCube` into a selection set?
+1. Where did the publish go?
+1. Where did the naming convention come from?
+1. Why did we have to add the two attributes, `publishable` and `family`?
+1. Why did we have to put `myCube` into a selection set?
 
 Let's start from the top. 
+
+1. To your workspace.
+1. From the `validate_naming_convention` plugin.
+1. Because the `select_object_set` plugin was looking for it.
+1. Because the `select_object_set` plugin was looking for this too.
+
+Too direct? Let's have a closer look.
 
 ### Where did the publish go?
 
