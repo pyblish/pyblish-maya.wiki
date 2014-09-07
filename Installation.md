@@ -4,7 +4,7 @@ This guide is about installing the developer version of Pyblish, and how to get 
 
 > Currently, Pyblish only works with Maya 2014 and upwards.
 
-### Installing Pyblish for Maya
+# Installing Pyblish for Maya
 
 ```bash
 # Pyblish for Maya is a regular Python package on PyPI
