@@ -1,4 +1,4 @@
-![](https://i.chzbgr.com/maxW500/5489622016/hC7E5169C/)
+![](http://4.bp.blogspot.com/-jvo-FDJ4CKc/TZ4IrOxhHeI/AAAAAAAAAO4/OBxr6A3BJYg/s1600/fight+the+power.jpg)
 
 > This guide assumes you've got a freshly installed version of Maya and that you haven't changed it's project directory.
 
