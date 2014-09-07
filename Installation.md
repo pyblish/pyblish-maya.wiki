@@ -11,7 +11,9 @@ This guide is about installing the developer version of Pyblish, and how to get 
 $ pip install pyblish-maya
 ```
 
-Until we've found a good way of including this next step into the installation via pip, there is one more thing you need to do before you can run Pyblish from within Maya. You'll need to add a path to a directory within the integration called "pythonpath" to your PYTHONPATH environment variable.
+Until we've found a good way of including this next step into the installation via `pip`, there is one more thing you need to do before you can run Pyblish from within Maya. 
+
+Add the path to "pythonpath" to your PYTHONPATH environment variable.
 
 ```bash
 # For example
