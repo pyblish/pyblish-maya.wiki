@@ -153,9 +153,7 @@ Well, the answer lies in the plugins.
 
 ### The Power of Plugins
 
-As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. 
-
-> The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
+As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
 
 > If there are no defaults, then how did it know to do all of the above?
 
