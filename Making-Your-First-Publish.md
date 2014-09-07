@@ -2,6 +2,15 @@
 
 By the end of this page, sir, *you* will have made your first publish. Just follow these steps one by one and we'll take you through how to make it happen.
 
+- [Create something](#create-something)
+- [Select it](#select-it)
+- [Make it publishable](#make-it-publishable)
+- [Publish](#publish)
+ - [Error!](#error!)
+- [Dissection](#dissection)
+ - [The Power of Plugins](#the-power-of-plugins)
+ - [5 minutes later](#5-minutes-later)
+
 # Create something
 
 How about a cube.
@@ -128,7 +137,11 @@ Ok, let's back up a second and reflect on what happened. There are a couple of q
 - Why did we have to add the two attributes, `publishable` and `family`?
 - Why did we have to put `myCube` into a selection set?
 
-All of these will be answered shortly. Let's start from the top. If you look within your project directory, you'll notice that you've now got a new folder called `published`.
+Let's start from the top. 
+
+### Where did the publish go?
+
+If you look within your project directory, you'll notice that you've now got a new folder called `published`.
 
 ```
 C:\Users\marcus\Documents\maya\projects\default\published
@@ -151,7 +164,7 @@ And how did it know to produce 4 files?
 
 Well, the answer lies in the plugins.
 
-### The Power of Plugins
+#### The Power of Plugins
 
 As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
 
@@ -159,7 +172,7 @@ As mentioned earlier, Pyblish is a Framework. This means that very little is sup
 
 In a nutshell, because we've included a few plugins to do basic things, like getting you though this tutorial. 
 
-> Aren't those defaults then?
+> Aren't those defaults?
 
 Not quite. To better understand why this is, let's have a look at how Pyblish works.
 
@@ -169,7 +182,7 @@ Not quite. To better understand why this is, let's have a look at how Pyblish wo
 
 > Ok, so by putting `myCube_OBJ` in the `MyCube` selection set, we expose it to the Selection step of the process?
 
-Exactly! One of the plugins included in this release is called `select_object_set.py` which looks at your Maya scene for any object set with the attributes we added above.
+Exactly!
 
 ```yaml
 publishable (bool): True
