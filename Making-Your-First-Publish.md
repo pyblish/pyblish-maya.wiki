@@ -103,19 +103,54 @@ If everything went as it should, you should see a message in your script editor.
 pyblish.main: Finished successfully
 ```
 
+[chan]: http://download.autodesk.com/global/docs/maya2014/en_us/files/GUID-424694BA-019A-4D05-86EF-F9CD0A69D92C.htm
+[attributeeditor]: http://download.autodesk.com/global/docs/maya2014/en_us/files/GUID-67A58D31-4722-4769-B3E6-1A35B5B53BED.htm
+
 # Dissection
 
 Ok, let's back up a second and reflect on what happened.
 
 You'll notice that you've now got a new folder in your project directory.
 
-```bash
+```
 C:\Users\marcus\Documents\maya\projects\default\published
 ```
 
-This is where Pyblish chose to store `MyCube` when you hit the Publish button.
+This is where Pyblish chose to store `MyCube` when you hit the Publish button. But how did it know to do that? And why did it put it in a subdirectory that looks like the current date and time, followed by a few other directories?
 
-[chan]: http://download.autodesk.com/global/docs/maya2014/en_us/files/GUID-424694BA-019A-4D05-86EF-F9CD0A69D92C.htm
-[attributeeditor]: http://download.autodesk.com/global/docs/maya2014/en_us/files/GUID-67A58D31-4722-4769-B3E6-1A35B5B53BED.htm
+- [ ] [[/images/octicon-file-directory.png]] published
+ - [ ] [[/images/octicon-file-directory.png]] 20140907-174550
+   - [ ] [[/images/octicon-file-directory.png]] demo.model
+     - [ ] [[/images/octicon-file-directory.png]] MyCube
 
-And finally, File -> Publish.
+And how did it know to produce 4 files?
+
+- [ ] [[/images/octicon-file-directory.png]] MyCube
+ - [ ] [[/images/octicon-file.png]] MyCube.ma
+ - [ ] [[/images/octicon-file.png]] MyCube.mb
+ - [ ] [[/images/octicon-file.png]] MyCube.obj
+ - [ ] [[/images/octicon-file.png]] MyCube.mtl
+
+Well, the answer lies in the plugins.
+
+### The Power of Plugins
+
+As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
+
+> If there are no defaults, then how did it know to do all of the above?
+
+In a nutshell, because we've included a few plugins to do basic things, like getting you though this tutorial. To understand more about how the plugins work, let's first have a look at the process in which Pyblish performs a publish.
+
+- [The Pyblish Process][process]
+
+> Ok, so by storing `myCube_OBJ` in the `MyCube` selection set, we expose it to the Selection step of the process?
+
+Exactly! One of the plugins included in this release is `select_object_set.py` which looks at your Maya scene for any object set with the attributes we added above.
+
+```yaml
+publishable (bool): True
+family (string): "demo.model"
+```
+
+[process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
+
