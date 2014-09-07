@@ -2,23 +2,14 @@
 
 This guide is about installing the developer version of Pyblish, and how to get it up and running with the integration for Autodesk Maya.
 
-Before we start, here's what you'll need:
-
-- [Pyblish][]
-- Autodesk Maya 2014 or newer
-- Git
-
-[Pyblish]: https://github.com/abstractfactory/pyblish/wiki/installing
+> Currently, Pyblish only works with Maya 2014 and upwards due to an implementation detail of Pyblish. We intend to get this sorted out so as to make Pyblish compatible with any Maya versions featuring support for Python.
 
 ### Installing Pyblish for Maya
 
-As before, via the command-line, either stay in the same directory as before, or browse to where you'd like to install the Maya integration and run:
-
 ```bash
-$ git clone https://github.com/abstractfactory/pyblish-maya.git
+# Pyblish for Maya is a regular Python package on PyPI
+$ pip install pyblish-maya
 ```
-
-And again, append this path to your PYTHONPATH as well. In addition, append the inner directory `pythonpath` as well. This is what will append a file-menu item to your Maya File menu so that you can publish.
 
 ```bash
 # For example
