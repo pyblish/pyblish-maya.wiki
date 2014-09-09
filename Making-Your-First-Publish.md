@@ -80,7 +80,7 @@ You can add it by going to your [Channel Box][chan].
 Or type the following:
 
 ```python
-cmds.addAttr('MyCube', at='boolean', longName='publishable')
+cmds.addAttr('MyCube', at='bool', longName='publishable')
 cmds.addAttr('MyCube', dt='string', longName='family')
 ```
 
