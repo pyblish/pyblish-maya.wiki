@@ -199,11 +199,15 @@ Yes you can! That is the whole idea - you add what you intend on sharing with ot
 
 > What about the two attributes. What are they?
 
-That's a good question. The `publishable` is merely an attribute to help the selector distinguish from nodes you are interested in publishing from those you aren't. It's a way of saying "me me me" when you've got three other identical nodes in your scene.
+That's a good question. The `publishable` is merely an attribute to help the selector distinguish the nodes you are interested in publishing from those you are not. It's a way for the node to say "Me! Me! Me!" when you've got three identical nodes in your scene.
 
 Remember when Neo took the red pill and they were able to locate him amongst a field of pods identical to his own?
 
-`family` is where things start getting interesting. The family is a critical element of Pyblish. It's a way of saying "*this* instance belongs to *this* set of plugins". If you look at the selection set in your scene from your attribute editor, under "Extra Attributes", you'll see that the family attribute has the value "demo.model".
+`family` is where things start getting interesting. The family is a critical element of Pyblish. It's a way of saying "*this* instance belongs to *this* group of plugins". If you look at the selection set in your scene from your Attribute Editor, under "Extra Attributes", you'll see that the family attribute has the value "demo.model".
+
+```python
+print cmds.getAttr('myCube_GEO.family')
+```
 
 > demo.model?
 
@@ -211,10 +215,42 @@ Yes, this is a way for the instance to say "I'd like all plugins compatible with
 
 > I'm confused..
 
-Don't worry, this will make a lot more sense once we get a little bit further in learning about Pyblish. All you need to remember from this is that each plugin carries a list of supported families, and all instances carries exactly one family that may or may not match any of the available plugins.
+Don't worry, this will make more sense once we get a little bit further in learning about Pyblish. All you need to remember from this is that each plugin carries a list of supported families and that all instances carries exactly one (1) family that may or may not match any of the available plugins.
 
 ### Why the publish go there?
 
-Well, if you remember from the [How It Works][works], once selection was complete, validation took over and then extraction. One of the extractors - specifically, one called `extract_as_ma` - is responsible for putting the files where they ended up.
+Well, if you remember from the [How It Works][works], once selection and validation was complete, extraction took over. One of the extractors - specifically, one called `extract_as_ma` - is responsible for putting the files where they ended up.
+
+Remember, the primary responsibility of an extractor is getting data *out* of an application. It doesn't have much concern for exactly where the data ends up, as that is not within its responsibilities. Instead, this responsibility is delegated to conformers.
+
+> Why couldn't the extractor just put the files where I want them right away?
+
+They most certainly could, this is merely a guideline. But consider cases where you have one or more things happening to content once it exits an application.
+
+1. Data is moved to one location
+1. Data is archived in another location
+1. The event is logger with a task tracking solution
+
+What about when the network is down and it can't move the files to where they belong? What about when the internet is down and the event can't be logged? Should this stop the application from exporting the data?
+
+These are concerns well suited for conformers.
+
+### Where did the naming convention come from?
+
+By now, you can probably answer the remaining questions yourself. But there is one important aspect I'd like to point out regarding the naming convention plugin.
+
+The reason this naming convention was applied to "myCube_GEO" was because we specified that this cube was of family "demo.model".
+
+We associated this family with our cube and in effect said "associate this particular naming convention to this cube".
+
+# Conclusion
+
+Ok, time for a breather. 
+
+We've covered a lot of ground here but if there is one thing I'd like you to remember from all of this it's that by switching selector, you are re-defining how information is selected in your scene, and by altering the name of the instance's family you re-target subsequent plugins from processing it.
+
+This is how you can define your own chain of events.
+
+In practice, it's normal to have a set of families exposed throughout your organisation - such as "model", "animation", "pointcache", "shader", "playblast" - and associate plugins at any stage of the Pyblish process to each one.
 
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
