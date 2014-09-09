@@ -255,6 +255,13 @@ We've covered a lot of ground here but if there is one thing I'd like you to tak
 
 This is how you can define your own chain of events.
 
-In practice, it's normal to have a set of families exposed throughout your organisation - such as "model", "animation", "pointcache", "shader", "playblast" - and associate plugins at any stage of the Pyblish process to each one.
+In practice, it's normal to have a set of families exposed throughout your organisation. For example.
+
+- `model`
+- `animation`
+- `pointcache`
+- `animRig`
+- `shader`
+- `review`
 
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
