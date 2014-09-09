@@ -251,7 +251,7 @@ We associated this family with our cube and in effect said "associate this parti
 
 Ok, time for a breather. 
 
-We've covered a lot of ground here but if there is one thing I'd like you to take with you it is that by switching selector, you are re-defining how information is selected in your scene, and by altering the name of the instance's family you re-target subsequent plugins from processing it.
+We've covered a lot of ground here but if there is one thing I'd like you to take with you it is that by switching selector, you are re-defining how information is selected in your scene. By altering the *family*, you re-target which plugins are about to process it.
 
 This is how you can define your own chain of events.
 
