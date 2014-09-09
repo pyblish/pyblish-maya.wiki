@@ -176,7 +176,7 @@ At this point, your plugin should have triggered an exception, but it didn't. Wh
 
 ### Registering your plugin
 
-For Pyblish to pick up your brilliant plugin, we'll need to tell it about where you put it. You can register a directory in which you keep custom plugins. 
+For Pyblish to pick up your brilliant plugin, we'll first need to tell it about where you put it. You can register a directory in which you keep custom plugins. 
 
 > You could store it along with where the other plugins are at, in the Pyblish Python package. But by doing this you risk loosing your plugins when updating or un-installing Pyblish.
 
