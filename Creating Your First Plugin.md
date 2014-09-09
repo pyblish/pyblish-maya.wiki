@@ -213,8 +213,7 @@ If everything went right, we've got our error.
 
 ```python
 # Error: pyblish.backend.plugin.Plugin : An exception occured during processing of instance [u'MyCube'] # 
-# Error: TypeError: file C:\Users\marcus\Desktop\github\pyblish\pyblish\main.py line 71: 
-|myCube_GEO|myCube_GEOShape has incoming history! # 
+# Error: TypeError: file C:\Users\marcus\Desktop\github\pyblish\pyblish\main.py line 71: |myCube_GEO|myCube_GEOShape has incoming history! # 
 ```
 
 ### Persistently registering plugins
