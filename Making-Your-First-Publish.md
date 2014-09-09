@@ -157,6 +157,8 @@ Too direct? Yes, let's have a closer look at how all of this fits together.
 
 ### Where did the publish go?
 
+> To your workspace.
+
 If you look within your project directory, you'll notice that you've now got a new folder called `published`.
 
 ```
@@ -224,6 +226,8 @@ Don't worry, this will make more sense once we get a little bit further in learn
 
 ### Why did the publish go there?
 
+> Because the plugin `extract_as_ma` put it there.
+
 Well, if you remember from the [**How It Works**][works], once selection and validation was complete, extraction took over. One of the extractors - specifically, one called `extract_as_ma` - is responsible for putting the files where they ended up.
 
 Remember, the primary responsibility of an extractor is *getting data out of an application*. It doesn't have much concern for exactly where the data ends up, as that is not within its responsibilities. Instead, this responsibility is delegated to conformers.
@@ -245,6 +249,8 @@ For example, ask yourself these questions.
 These are concerns well suited for conformers.
 
 ### Where did the naming convention come from?
+
+> From the plugin `validate_naming_convention`.
 
 By now, you can probably answer the remaining questions yourself. But there is one important aspect I'd like to point out regarding the naming convention plugin.
 
