@@ -176,21 +176,46 @@ At this point, your plugin should have triggered an exception, but it didn't. Wh
 
 ### Registering your plugin
 
-For Pyblish to pick up your brilliant plugin, we'll need to tell it about where you put it. You have a couple of options here.
+For Pyblish to pick up your brilliant plugin, we'll need to tell it about where you put it. You can register a directory in which you keep custom plugins. 
 
-You can register a directory in which you keep custom plugins. In our case, we want to register:
+In our case, we wish to register:
 
 ```
 c:\my_plugins
 ```
 
-We can do that by adding:
+We can do that by adding to following command:
 
 ```python
 pyblish.backend.plugin.register_plugin_path(r'c:\my_plugins')
 ```
 
 ### Trying that again
+
+Our full script now looks like this.
+
+```python
+import pyblish.backend.plugin
+import pyblish.main
+
+pyblish.backend.plugin.register_plugin_path(r'c:\my_plugins')
+
+context = pyblish.backend.plugin.Context()
+pyblish.main.select(context)
+pyblish.main.validate(context)
+```
+
+By registering our path, we've made Pyblish aware of our custom plugin.
+
+### An error we've been waiting for
+
+If everything went right, we've got our error.
+
+```python
+# Error: pyblish.backend.plugin.Plugin : An exception occured during processing of instance [u'MyCube'] # 
+# Error: TypeError: file C:\Users\marcus\Desktop\github\pyblish\pyblish\main.py line 71: 
+|myCube_GEO|myCube_GEOShape has incoming history! # 
+```
 
 ### Persistently registering plugins
 
