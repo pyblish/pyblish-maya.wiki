@@ -62,11 +62,9 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 
 Now that we have access to our instance, let's take a moment to talk about what the instance is in terms of Python.
 
-### Technically
+> Technically, Context and Instance are both sub-classes of the Python `list`. As lists, they can be treated as iterables; the context containing one or more instances and an instance containing one or more nodes in your scene.
 
-Context and Instance are both sub-classes of the Python `list`. As lists, they can be treated as iterables; the context containing one or more instances and an instance containing one or more nodes in your scene.
-
-```python
+> ```python
 for instance in context:
     for node in instance:
         print "{0} - {1} - {2}".format(context, instance, node)
