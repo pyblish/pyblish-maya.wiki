@@ -1,0 +1,106 @@
+[](http://assets.diylol.com/hfs/e87/99f/396/resized/success-baby-meme-meme-generator-aww-yeah-eaaa90.jpg)
+
+# Creating your first plugin
+
+You're probably burning with the desire to re-define selection, validation, extraction and conform all in one go, but let's stick with those baby steps and implement just one plugin!
+
+### Our plugin, the historian
+
+We'll be continuing our journey from where the previous tutorial left off and validate our cube just a little bit more. This time, we'll make sure that it lives up to those quality standards and that it doesn't have any history left behind from modeling.
+
+### A little strategy
+
+Let's take a moment to think about how we want this to go down.
+
+In a nutshell, we want a plugin to look at our cube and determine whether or not it has history attached. We can probably utilise the `maya.cmds` module, but which command specifically?
+
+[`maya.cmds.listHistory()`][listhistory] looks good, let's try that.
+
+```python
+>>> history = cmds.listHistory('myCube_GEO')
+>>> print history
+[u'myCube_GEOShape', u'polyCube1']
+```
+
+Hmm, the command does indeed give us the history of our node, but it also returns a shape node. Looks like we'll also need to check for those before making our evaluation.
+
+```python
+>>> for node in history:
+...    if cmds.nodeType(node) is not "mesh":
+...        print "This node has history!"
+...        break
+```
+
+That should do it. Now we have a way of looking at `myCube_GEO` and determine whether or not it has any history attached. We would like our validator to do the same and prevent users from publishing until the problem has been fixed.
+
+### A look at the interface
+
+Plugins are sub-classed from `Plugin` - a base-class located at `pyblish.backend.plugin`. `Plugin` is further divided into four sub-classes; Selector, Validator, Extractor and Conform respectively.
+
+To get started, let's create a new module and our own plugin subclass.
+
+**validate_history.py**
+
+```python
+import pyblish.backend.plugin
+
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    pass
+```
+
+Each plugin carries two methods of interest to us - `process_context` and `process_instance` - processing the context and instance respectively.
+
+As we are interested in processing our instance, which contains `myCube_GEO`, we'll choose an appropriate method to override.
+
+```python
+import pyblish.backend.plugin
+
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    def process_instance(self, instance):
+        pass
+```
+
+Now that we have access to our instance, let's take a moment to talk about what the instance is in terms of Python.
+
+### Technically
+
+Context and Instance are both sub-classes of the Python `list`. As lists, they can be treated as iterables; the context containing one or more instances and an instance containing one or more nodes in your scene.
+
+```python
+for instance in context:
+    for node in instance:
+        print "{0} - {1} - {2}".format(context, instance, node)
+```
+
+### Implementation
+
+Considering this, we may retrieve `myCube_GEO` by iterating over the `instance` argument of `process_instance()`, and this is where we'll finally apply our validation. Don't forget to import `maya.cmds`.
+
+```python
+from maya import cmds
+import pyblish.backend.plugin
+
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    def process_instance(self, instance):
+        for node in instance:
+            for history in cmds.listHistory(node):
+                if cmds.nodeType(history) is not "mesh":
+                    raise TypeError("%s has incoming history!")
+```
+
+At the very end, you can see that we're raising an exception. This is a validator's way of saying that an instance has not passed validation. If a validator doesn't raise an exception, all is considered well and the instance is considered valid.
+
+### We are family
+
+Now there is just one thing remaining before this plugin is ready to go. We'll need to associate it with a family.
+
+Remember from our last tutorial that we associated the family "demo.model" to our instance? Well, if we want our custom plugin to operate on this instance we'll need to make it compatible with this family.
+
+```python
+# Content discarded for brevity
+...
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    families = ['demo.model']
+...
+
+[listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
