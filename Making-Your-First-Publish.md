@@ -225,7 +225,7 @@ Remember, the primary responsibility of an extractor is *getting data out of an 
 
 > Why couldn't the extractor just put the files where I want them right away?
 
-They most certainly could, this is merely a guideline. But consider cases where you have one or more things happening to content once it exits an application.
+They most certainly could, this is merely a guideline. The separation is made due to cases where you have one or more things happening to content once it exits an application.
 
 1. Data is moved to one location
 1. Data is archived in another location
