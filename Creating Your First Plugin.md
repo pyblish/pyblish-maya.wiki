@@ -99,6 +99,8 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 ...
 ```
 
-> As you can see, a plugin can support multiple families. This is useful in situation where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
+> A plugin can support multiple families. 
+
+> This is useful in situations where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
 
 [listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
