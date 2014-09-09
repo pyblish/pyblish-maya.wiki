@@ -255,7 +255,7 @@ We've covered a lot of ground here but if there is one thing I'd like you to tak
 
 This is how you can define your own chain of events.
 
-In practice, it's normal to have a set of families exposed throughout your organisation. For example.
+In practice, it's normal to have a set of families exposed throughout your organisation. Some examples:
 
 - `model`
 - `animation`
