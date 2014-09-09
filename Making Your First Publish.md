@@ -256,16 +256,9 @@ We associated this family with our cube and in effect said "associate this parti
 
 Ok, time for a breather. 
 
-We've covered a lot of ground here but if there is one thing I'd like you to take with you it is that by switching selector, you are re-defining how information is selected in your scene. By altering the *family*, you re-target which plugins are about to process it.
+We've covered a lot of ground here but if there is one thing I'd like you to take with you it is that the manner in which we just published your first instance is fully dictated by the plugins currently exposed to Pyblish by the time you initiate your publish and that these plugins are just demos.
 
-This is how you can define your own chain of events. In practice, it's normal to have a set of families exposed throughout your organisation. Some examples:
-
-- `model`
-- `animation`
-- `pointcache`
-- `animRig`
-- `shader`
-- `review`
+Pyblish is a "eat your own dog-food" library in that anything it does it does in the same manner you would do it if you were the one implementing the behaviour. We think this is important and it keeps us honest and our implementations open for learning and modification.
 
 You're probably very excited about writing your own plugins by now, so let's do that! If you've saved your work (you'll need it next), head on the the next tutorial by clicking the link below.
 
