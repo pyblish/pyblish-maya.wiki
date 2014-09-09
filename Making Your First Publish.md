@@ -10,8 +10,12 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
 - [Publish](#publish)
  - [Error!](#error!)
 - [Dissection](#dissection)
- - [The Power of Plugins](#the-power-of-plugins)
+ - [Where did the publish go?](#where-did-the-publish-go)
+ - [How it works](#how-it-works)
  - [5 minutes later](#5-minutes-later)
+ - [Why did it go there?](#why-did-the-publish-go-there)
+ - [Where did the naming convention come from?](#where-did-the-naming-convention-come-from)
+ - [Conclusion](#conclusion)
 
 # Create something
 
@@ -217,7 +221,7 @@ Yes, this is a way for the instance to say "I'd like all plugins compatible with
 
 Don't worry, this will make more sense once we get a little bit further in learning about Pyblish. All you need to remember from this is that each plugin carries a list of supported families and that all instances carries exactly one (1) family that may or may not match any of the available plugins.
 
-### Why the publish go there?
+### Why did the publish go there?
 
 Well, if you remember from the [**How It Works**][works], once selection and validation was complete, extraction took over. One of the extractors - specifically, one called `extract_as_ma` - is responsible for putting the files where they ended up.
 
