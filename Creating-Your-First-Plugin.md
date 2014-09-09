@@ -39,9 +39,8 @@ Plugins are sub-classed from `Plugin` - a base-class located at `pyblish.backend
 
 To get started, let's create a new module and our own plugin subclass.
 
-**validate_history.py**
-
 ```python
+# validate_history.py
 import pyblish.backend.plugin
 
 class ValidateHistory(pyblish.backend.plugin.Validator):
@@ -53,6 +52,7 @@ Each plugin carries two methods of interest to us - `process_context` and `proce
 As we are interested in processing our instance, which contains `myCube_GEO`, we'll choose an appropriate method to override.
 
 ```python
+# validate_history.py
 import pyblish.backend.plugin
 
 class ValidateHistory(pyblish.backend.plugin.Validator):
@@ -102,5 +102,7 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 > A plugin can support multiple families. 
 
 > This is useful in situations where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
+
+That's it! The plugin is complete and ready for testing. Let's head over into Maya once more
 
 [listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
