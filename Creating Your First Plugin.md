@@ -33,6 +33,8 @@ Hmm, the command does indeed give us the history of our node, but it also return
 
 That should do it. Now we have a way of looking at `myCube_GEO` and determine whether or not it has any history attached. We would like our validator to do the same and prevent users from publishing until the problem has been fixed.
 
+[listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
+
 ### A look at the interface
 
 Plugins are sub-classed from `Plugin` - a base-class located at `pyblish.backend.plugin`. `Plugin` is further divided into four sub-classes; Selector, Validator, Extractor and Conform respectively.
@@ -170,4 +172,45 @@ At this point, `myCube_GEO` has been selected and now resides within an instance
 pyblish.main.validate(context)
 ```
 
-[listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
+At this point, your plugin should have triggered an exception, but it didn't. Why is that?
+
+### Registering your plugin
+
+For Pyblish to pick up your brilliant plugin, we'll need to tell it about where you put it. You have a couple of options here.
+
+You can register a directory in which you keep custom plugins. In our case, we want to register:
+
+```
+c:\my_plugins
+```
+
+We can do that by adding:
+
+```python
+pyblish.backend.plugin.register_plugin_path(r'c:\my_plugins')
+```
+
+### Trying that again
+
+### Persistently registering plugins
+
+You may have noticed that adding your custom path from Python isn't always an option. A more fool-proof method may be to store it some place where it will always get picked up. For this, you have a couple of options.
+
+#### Via the environment variable
+
+At run-time, Pyblish is looking within your environment for a variable called `PYBLISHPLUGINPATH`. Instead of registering a path via Python, you can add it to a comma-separated list of paths here.
+
+```bash
+# On Windows
+$ setx PYBLISHPLUGINPATH=%PYBLISHPLUGINPATH%;c:\my_plugins
+```
+
+A benefit of environment variables is that it can be added to your application launch procedure. For example, whenever you launch Maya, your bootstrapper could append plugins relevant to that application prior to it being run.
+
+A disadvantage however is that is it local to your machine and may not always be the most maintainable solution.
+
+#### Via configuration
+
+As an alternative, you can specify paths in your configuration file. We haven't yet spoken about configuration and I'll get back to you once we have, but by storing paths via a configuration file, you can make this file shared across workstations and in this way provide for a maintainable method of specifying paths for your organisation.
+
+A disadvantage however is that it is global to all of your applications and can't get distinguished in the same way as environment variables can with each running process.
