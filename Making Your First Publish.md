@@ -256,9 +256,7 @@ Ok, time for a breather.
 
 We've covered a lot of ground here but if there is one thing I'd like you to take with you it is that by switching selector, you are re-defining how information is selected in your scene. By altering the *family*, you re-target which plugins are about to process it.
 
-This is how you can define your own chain of events.
-
-In practice, it's normal to have a set of families exposed throughout your organisation. Some examples:
+This is how you can define your own chain of events. In practice, it's normal to have a set of families exposed throughout your organisation. Some examples:
 
 - `model`
 - `animation`
@@ -267,7 +265,7 @@ In practice, it's normal to have a set of families exposed throughout your organ
 - `shader`
 - `review`
 
-You're probably very excited about writing your own plugins by now, so let's do that!
+You're probably very excited about writing your own plugins by now, so let's do that! If you've saved your work (you'll need it next), head on the the next tutorial by clicking the link below.
 
 ### [[Creating your first plugin >>|Creating-Your-First-Plugin]]
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
