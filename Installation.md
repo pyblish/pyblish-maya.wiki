@@ -30,6 +30,6 @@ http://www.computerhope.com/issues/ch000549.htm
 
 That's all there is to it! 
 
-Let's go ahead and learn Pyblish publishing something from Maya.
+Let's go ahead and learn Pyblish by publishing something from Maya.
 
 ### [[Making your first publish >>>|making-your-first-publish]]
