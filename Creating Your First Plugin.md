@@ -80,7 +80,7 @@ Considering this, we may retrieve `myCube_GEO` by iterating over the `instance` 
     def process_instance(self, instance):
         for node in instance:
             for history in cmds.listHistory(node):
-                if cmds.nodeType(history) is not "mesh":
+                if cmds.nodeType(history) != "mesh":
                     raise TypeError("%s has incoming history!" % node)
 ```
 
@@ -133,8 +133,8 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
     def process_instance(self, instance):
         for node in instance:
             for history in cmds.listHistory(node):
-                if cmds.nodeType(history) is not "mesh":
-                    raise TypeError("%s has incoming history!")
+                if cmds.nodeType(history) != "mesh":
+                    raise TypeError("%s has incoming history!" % node)
 
 ```
 
