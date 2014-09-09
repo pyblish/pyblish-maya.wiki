@@ -172,7 +172,9 @@ At this point, `myCube_GEO` has been selected and now resides within an instance
 pyblish.main.validate(context)
 ```
 
-At this point, your plugin should have triggered an exception, but it didn't. Why is that?
+Because `myCube_GEO` has history, the `polyCube1` generator, your plugin should have triggered an exception, but didn't. 
+
+Why is that?
 
 ### Registering your plugin
 
