@@ -264,4 +264,7 @@ In practice, it's normal to have a set of families exposed throughout your organ
 - `shader`
 - `review`
 
+You're probably very excited about writing your own plugins by now, so let's do that!
+
+### [[Creating your first plugin >>|Creating-Your-First-Plugin]]
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
