@@ -219,7 +219,7 @@ print cmds.getAttr('myCube_GEO.family')
 
 > "demo.model"?
 
-Yes, this is a way for the instance to say "I'd like all plugins compatible with demo.model" to process me". In effect, the instance is processed by a number of plugins compatible with this family.
+Yes, this is a way for the instance to say "I'd like all plugins compatible with demo.model" to process me". Each plugin is associated with at least one (1) family. In effect, the instance is processed by a number of plugins compatible with this family.
 
 > I'm confused..
 
