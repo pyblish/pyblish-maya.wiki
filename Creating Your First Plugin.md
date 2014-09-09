@@ -75,10 +75,8 @@ for instance in context:
 Considering this, we may retrieve `myCube_GEO` by iterating over the `instance` argument of `process_instance()`, and this is where we'll finally apply our validation. Don't forget to import `maya.cmds`.
 
 ```python
-from maya import cmds
-import pyblish.backend.plugin
-
-class ValidateHistory(pyblish.backend.plugin.Validator):
+# Content discarded for brevity
+...
     def process_instance(self, instance):
         for node in instance:
             for history in cmds.listHistory(node):
@@ -95,10 +93,11 @@ Now there is just one thing remaining before this plugin is ready to go. We'll n
 Remember from our last tutorial that we associated the family "demo.model" to our instance? Well, if we want our custom plugin to operate on this instance we'll need to make it compatible with this family.
 
 ```python
-# Content discarded for brevity
 ...
 class ValidateHistory(pyblish.backend.plugin.Validator):
     families = ['demo.model']
 ...
+
+> As you can see, a plugin can support multiple families. This is useful in situation where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
 
 [listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
