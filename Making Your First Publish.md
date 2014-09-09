@@ -209,7 +209,7 @@ Remember when Neo took the red pill and they were able to locate him amongst a f
 print cmds.getAttr('myCube_GEO.family')
 ```
 
-> demo.model?
+> "demo.model"?
 
 Yes, this is a way for the instance to say "I'd like all plugins compatible with demo.model" to process me". In effect, the instance is processed by a number of plugins compatible with this family.
 
