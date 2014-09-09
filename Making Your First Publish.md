@@ -231,7 +231,11 @@ They most certainly could, this is merely a guideline. The separation is made du
 1. Data is archived in another location
 1. The event is logger with a task tracking solution
 
-What about when the network is down and it can't move the files to where they belong? What about when the internet is down and the event can't be logged? Should this stop the application from exporting the data?
+For example, ask yourself these questions.
+
+- What about when the network is down and it can't move the files to where they belong? 
+- What about when the internet is down and the event can't be logged?
+- Should this stop the application from exporting the data?
 
 These are concerns well suited for conformers.
 
