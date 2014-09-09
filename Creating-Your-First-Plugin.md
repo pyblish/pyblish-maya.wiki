@@ -81,10 +81,12 @@ Considering this, we may retrieve `myCube_GEO` by iterating over the `instance` 
         for node in instance:
             for history in cmds.listHistory(node):
                 if cmds.nodeType(history) is not "mesh":
-                    raise TypeError("%s has incoming history!")
+                    raise TypeError("%s has incoming history!" % node)
 ```
 
-At the very end, you can see that we're raising an exception. This is a validator's way of saying that an instance has not passed validation. If a validator doesn't raise an exception, all is considered well and the instance is considered valid.
+At the very end, you can see that we're raising an exception. This is a validator's way of saying that an instance has not passed validation. If a validator doesn't raise an exception, all is considered well and the instance is considered valid. 
+
+The message within the exception is presented to the user, so it's important that it contains what went wrong and what the user can do to remedy the issue.
 
 ### We are family
 
