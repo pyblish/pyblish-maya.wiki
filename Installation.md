@@ -26,8 +26,10 @@ $ setx PYTHONPATH=%PYTHONPATH%;c:\Python27\Lib\site-packages\pyblish_maya\python
 > For help with adding environment variables on Windows, see here:
 http://www.computerhope.com/issues/ch000549.htm
 
-# Epilogue
+### Conclusion
 
-And that's it! Let's go ahead and learn Pyblish publishing something from Maya.
+That's all there is to it! 
+
+Let's go ahead and learn Pyblish publishing something from Maya.
 
 ### [[Making your first publish >>>|making-your-first-publish]]
