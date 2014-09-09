@@ -1,4 +1,4 @@
-[](http://assets.diylol.com/hfs/e87/99f/396/resized/success-baby-meme-meme-generator-aww-yeah-eaaa90.jpg)
+![](http://assets.diylol.com/hfs/e87/99f/396/resized/success-baby-meme-meme-generator-aww-yeah-eaaa90.jpg)
 
 # Creating your first plugin
 
