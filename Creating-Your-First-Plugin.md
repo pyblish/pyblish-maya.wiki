@@ -213,8 +213,53 @@ If everything went right, we've got our error.
 
 ```python
 # Error: pyblish.backend.plugin.Plugin : An exception occured during processing of instance [u'MyCube'] # 
-# Error: TypeError: file C:\Users\marcus\Desktop\github\pyblish\pyblish\main.py line 71: |myCube_GEO|myCube_GEOShape has incoming history! # 
+# Error: TypeError: file C:\Python27\Lib\site-packages\pyblish\main.py line 71: |myCube_GEO|myCube_GEOShape has incoming history! # 
 ```
+
+You'll also see that if you try and publish, the validator will prevent you.
+
+1. In your `File` menu
+2. Click `Publish`
+
+Or type the following:
+
+```python
+import pyblish.main
+pyblish.main.publish_all()
+```
+
+The user has now been alerted of the fact that his cube isn't living up to the requirements set forth by us. 
+
+We can remedy this by deleting all history.
+
+1. With `myCube_GEO` selected
+1. In your `Edit` menu
+1. Click `Delete by Type`
+1. Click `History`
+
+Or type the following:
+
+```python
+cmds.delete('myCube_GEO', constructionHistory=True)
+```
+
+### Conclusion
+
+Now that `myCube_GEO` is up to par with our standards, we can publish it once more!
+
+1. In your `File` menu
+2. Click `Publish`
+
+Or type the following:
+
+```python
+import pyblish.main
+pyblish.main.publish_all()
+```
+
+Thanks to your plugin, you can now rest assured that all content of this family in your library are completely free of any history. You can imagine how useful this becomes once your library starts growing. By making a few validators such as the one we just made, we can ensure that no content misbehaves and that all content remains familiar to those who use it. 
+
+This is also an important step in automation within your pipeline. We'll talk more about automation in later tutorials, but for now, let's have a final look at the registration process and what your options are here.
 
 ### Persistently registering plugins
 
@@ -222,19 +267,21 @@ You may have noticed that adding your custom path from Python isn't always an op
 
 #### Via the environment variable
 
-At run-time, Pyblish is looking within your environment for a variable called `PYBLISHPLUGINPATH`. Instead of registering a path via Python, you can add it to a comma-separated list of paths here.
+At run-time, Pyblish will be looking within your environment for a variable called `PYBLISHPLUGINPATH`. Instead of registering a path via Python, you can add it to this comma-separated list of paths.
 
 ```bash
 # On Windows
 $ setx PYBLISHPLUGINPATH=%PYBLISHPLUGINPATH%;c:\my_plugins
 ```
 
-A benefit of environment variables is that it can be added to your application launch procedure. For example, whenever you launch Maya, your bootstrapper could append plugins relevant to that application prior to it being run.
+A benefit of environment variables is that it can be added to your application-launch procedure. For example, whenever you launch Maya, your "boot-strapper" could append plugins relevant to that application prior to it being run.
 
-A disadvantage however is that is it local to your machine and may not always be the most maintainable solution.
+A disadvantage however is that environment variables are local to your machine and may not always be the most maintainable solution.
 
 #### Via configuration
 
 As an alternative, you can specify paths in your configuration file. We haven't yet spoken about configuration and I'll get back to you once we have, but by storing paths via a configuration file, you can make this file shared across workstations and in this way provide for a maintainable method of specifying paths for your organisation.
 
 A disadvantage however is that it is global to all of your applications and can't get distinguished in the same way as environment variables can with each running process.
+
+### [[Configuring Pyblish >>|configuring-pyblish]]
