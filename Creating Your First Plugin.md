@@ -278,7 +278,7 @@ At run-time, Pyblish will be looking within your environment for a variable call
 $ setx PYBLISHPLUGINPATH=%PYBLISHPLUGINPATH%;c:\my_plugins
 ```
 
-A benefit of environment variables is that it can be added to your application-launch procedure. For example, whenever you launch Maya, your "boot-strapper" could append plugins relevant to that application prior to it being run.
+A benefit of environment variables is that it can be added to your application-launch procedure. For example, whenever you launch Maya, your "boot-strapper" could append plugins relevant to that application (*and current project!*) prior to it being run.
 
 A disadvantage however is that environment variables are local to your machine and may not always be the most maintainable solution.
 
