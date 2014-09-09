@@ -103,6 +103,51 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 
 > This is useful in situations where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
 
-That's it! The plugin is complete and ready for testing. Let's head over into Maya once more
+The full implementation looks like this:
+
+```python
+# validate_history.py
+import pyblish.backend.plugin
+from maya import cmds
+
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    def process_instance(self, instance):
+        for node in instance:
+            for history in cmds.listHistory(node):
+                if cmds.nodeType(history) is not "mesh":
+                    raise TypeError("%s has incoming history!")
+```
+
+### Saving your work
+
+Choose a directory to your liking and save your plugin as `validate_history.py`. 
+
+The name is important. Any module starting with `validate_` is considered a validator-plugin. Just as those starting with `select_`, `extract_` and `conform_` are considered a selector-, extractor- and conform-plugin respectively.
+
+> You can change the manner in which plugins are discovered from via your user-configuration file, we'll learning more about this in later tutorials.
+
+For the sake of this tutorial, I'll assume you've saved your plugin here.
+
+```
+c:\my_plugins\validate_history.py
+```
+
+### Running your plugin
+
+Open up you scene from the last tutorial and run the following.
+
+```python
+import pyblish.backend.plugin
+import pyblish.main
+
+context = pyblish.backend.plugin.Context()
+pyblish.main.select(context)
+```
+
+At this point, `myCube_GEO` has been selected and now resides within an instance within the context. Let's run it through validation and see what happens.
+
+```python
+pyblish.main.validate(context)
+```
 
 [listhistory]: http://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/listHistory.html
