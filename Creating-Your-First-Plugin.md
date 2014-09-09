@@ -1,4 +1,4 @@
-![](http://assets.diylol.com/hfs/e87/99f/396/resized/success-baby-meme-meme-generator-aww-yeah-eaaa90.jpg)
+[](http://assets.diylol.com/hfs/e87/99f/396/resized/success-baby-meme-meme-generator-aww-yeah-eaaa90.jpg)
 
 # Creating your first plugin
 
@@ -8,7 +8,7 @@ You're probably burning with the desire to re-define selection, validation, extr
 
 We'll be continuing our journey from where the previous tutorial left off and validate our cube just a little bit more. This time, we'll make sure that it lives up to those quality standards and that it doesn't have any history left behind from modeling.
 
-### Strategy
+### A little strategy
 
 Let's take a moment to think about how we want this to go down.
 
