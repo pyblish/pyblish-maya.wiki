@@ -97,6 +97,7 @@ Remember from our last tutorial that we associated the family "demo.model" to ou
 class ValidateHistory(pyblish.backend.plugin.Validator):
     families = ['demo.model']
 ...
+```
 
 > As you can see, a plugin can support multiple families. This is useful in situation where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
 
