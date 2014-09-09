@@ -106,9 +106,9 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 The full implementation looks like this:
 
 ```python
-# validate_history.py
 import pyblish.backend.plugin
 from maya import cmds
+
 
 class ValidateHistory(pyblish.backend.plugin.Validator):
     def process_instance(self, instance):
@@ -116,6 +116,7 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
             for history in cmds.listHistory(node):
                 if cmds.nodeType(history) is not "mesh":
                     raise TypeError("%s has incoming history!")
+
 ```
 
 ### Saving your work
