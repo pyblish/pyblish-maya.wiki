@@ -103,7 +103,21 @@ class ValidateHistory(pyblish.backend.plugin.Validator):
 
 > This is useful in situations where you may have a more general plugin apply to many types of families. For example, you may want naming convention to apply to both models and rigs.
 
-The full implementation looks like this:
+### Adding host support
+
+It is possible for you to have plugins applicable with a variety of hosts, not only for Maya. Some may only be compatible with Nuke, others with Houdini.
+
+To indicate which host a particular plugin is designed for, add a `hosts` attribute to your plugin.
+
+```python
+...
+class ValidateHistory(pyblish.backend.plugin.Validator):
+    families = ['demo.model']
+    hosts = ['maya']
+...
+```
+
+The full implementation now looks like this:
 
 ```python
 import pyblish.backend.plugin
@@ -111,6 +125,9 @@ from maya import cmds
 
 
 class ValidateHistory(pyblish.backend.plugin.Validator):
+    families = ['demo.model']
+    hosts = ['maya']
+
     def process_instance(self, instance):
         for node in instance:
             for history in cmds.listHistory(node):
