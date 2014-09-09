@@ -140,7 +140,7 @@ Ok, let's back up a second and reflect on what happened. There are a couple of q
 1. Why did we have to add the two attributes, `publishable` and `family`?
 1. Why did we have to put `myCube` into a selection set?
 
-Let's start from the top. 
+From the top:
 
 1. To your workspace.
 1. Because the plugin `extract_as_ma` put it there.
@@ -148,7 +148,7 @@ Let's start from the top.
 1. Because the plugin `select_object_set` was looking for it.
 1. Because the plugin `select_object_set` was looking for this too.
 
-Too direct? Let's have a closer look.
+Too direct? Yes, let's have a closer look at how all of this fits together.
 
 ### Where did the publish go?
 
@@ -165,7 +165,7 @@ This is where Pyblish chose to store `MyCube` when you hit the Publish button. B
    - [ ] [[/images/octicon-file-directory.png]] demo.model
      - [ ] [[/images/octicon-file-directory.png]] MyCube
 
-And how did it know to produce 4 files?
+And how did it know to produce 4 files? Why not 5, or 3? 
 
 - [ ] [[/images/octicon-file-directory.png]] MyCube
  - [ ] [[/images/octicon-file.png]] MyCube.ma
@@ -175,31 +175,46 @@ And how did it know to produce 4 files?
 
 Well, the answer lies in the plugins.
 
-#### The Power of Plugins
+#### How it works
 
-As mentioned earlier, Pyblish is a Framework. This means that very little is supplied to you by default and that most of it is expected to be provided by you. The reason it is a framework is because it can be very difficult to predict how you would like your content validated and exported from any application. In fact, it's quite impossible.
+If you haven't already done so, now would be an excellent time to read [How It Works][works]. It'll provide you with an overview of how Pyblish processes your publishes. Once you're ready, come back here and we'll continue.
 
-> If there are no defaults, then how did it know to do all of the above?
+- [How It Works][works]
 
-In a nutshell, because we've included a few plugins to do basic things, like getting you though this tutorial. 
-
-> Aren't those defaults?
-
-Not quite. To better understand why this is, let's have a look at how Pyblish works.
-
-- [The Pyblish Process][process]
+[works]: https://github.com/abstractfactory/pyblish/wiki/End-User-How-it-works
 
 ### 5 minutes later
 
-> Ok, so by putting `myCube_OBJ` in the `MyCube` selection set, we expose it to the Selection step of the process?
+> Ok, so a selection plugin *selects* the cube?
 
-Exactly!
+Yes. It knows to do this because of how it is implemented.
 
-```yaml
-publishable (bool): True
-family (string): "demo.model"
-```
+It looks for nodes of type `objectSet` in your scene; specifically, nodes with the two attributes we added - `publishable` and `family`.
 
-It then collects all of the content of this selection set and passed it on to the next process, validation.
+If you were to remove any of these two, the selector would go blind.
+
+> Can I add anything to the `objectSet`?
+
+Yes you can! That is the whole idea - you add what you intend on sharing with others. This way, you can separate the part of your scene that is sharable from the part that is not.
+
+> What about the two attributes. What are they?
+
+That's a good question. The `publishable` is merely an attribute to help the selector distinguish from nodes you are interested in publishing from those you aren't. It's a way of saying "me me me" when you've got three other identical nodes in your scene.
+
+Remember when Neo took the red pill and they were able to locate him amongst a field of pods identical to his own?
+
+`family` is where things start getting interesting. The family is a critical element of Pyblish. It's a way of saying "*this* instance belongs to *this* set of plugins". If you look at the selection set in your scene from your attribute editor, under "Extra Attributes", you'll see that the family attribute has the value "demo.model".
+
+> demo.model?
+
+Yes, this is a way for the instance to say "I'd like all plugins compatible with demo.model" to process me". In effect, the instance is processed by a number of plugins compatible with this family.
+
+> I'm confused..
+
+Don't worry, this will make a lot more sense once we get a little bit further in learning about Pyblish. All you need to remember from this is that each plugin carries a list of supported families, and all instances carries exactly one family that may or may not match any of the available plugins.
+
+### Why the publish go there?
+
+Well, if you remember from the [How It Works][works], once selection was complete, validation took over and then extraction. One of the extractors - specifically, one called `extract_as_ma` - is responsible for putting the files where they ended up.
 
 [process]: https://github.com/abstractfactory/pyblish/wiki/End-User-Pyblish-Process
