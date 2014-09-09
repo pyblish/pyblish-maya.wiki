@@ -4,6 +4,8 @@
 
 By the end of this page, sir, *you* will have made your first publish. Just follow these steps one by one and we'll take you through how to make it happen.
 
+**Table of contents**
+
 - [Create something](#create-something)
 - [Select it](#select-it)
 - [Make it publishable](#make-it-publishable)
