@@ -16,7 +16,7 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
  - [5 minutes later](#5-minutes-later)
  - [Why did it go there?](#why-did-the-publish-go-there)
  - [Where did the naming convention come from?](#where-did-the-naming-convention-come-from)
- - [Conclusion](#conclusion)
+- [Conclusion](#conclusion)
 
 # Create something
 
