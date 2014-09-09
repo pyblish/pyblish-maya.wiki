@@ -24,7 +24,8 @@ How about a cube.
 
 1. In your `Create` menu
 2. Click `Polygon Primitives`
-3. Followed by `Cube`
+3. Click `Cube`
+4. Rename your cube to "myCube"
 
 Or type the following in your script editor.
 
