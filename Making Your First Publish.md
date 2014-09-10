@@ -7,11 +7,11 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
 **Table of contents**
 
 - [Create something](#create-something)
-- [Publish (1st)](#publish-1st)
+- [Publish - 1st attempt](#publish-1st-attempt)
 - [Select it](#select-it)
-- [Publish (2nd)](#publish-2nd)
+- [Publish - 2nd attempt](#publish-2nd-attempt)
 - [Make it publishable](#make-it-publishable)
-- [Publish (3rd)](#publish-3rd)
+- [Publish - 3rd attempt](#publish-3rd-attempt)
 - [Dissection](#dissection)
  - [Where did the publish go?](#where-did-the-publish-go)
  - [How it works](#how-it-works)
@@ -36,7 +36,7 @@ from maya import cmds
 cmds.polyCube(name='myCube')
 ```
 
-### Publish (1st)
+### Publish - 1st attempt
 
 Allright, let's try publishing.
 
@@ -81,7 +81,7 @@ If you didn't have `myCube` selected when you created the set, make sure to add 
 cmds.sets('myCube', addElement='MyCube')
 ```
 
-### Publish (2nd)
+### Publish - 2nd attempt
 
 Allright, let's try that again.
 
@@ -144,7 +144,7 @@ cmds.setAttr('MyCube.family', 'demo.model', type='string')
 
 Now Pyblish will be able to distinguish between this set and any other set you might have.
 
-### Publish (3rd)
+### Publish - 3rd attempt
 
 Third time's the charm, right?
 
