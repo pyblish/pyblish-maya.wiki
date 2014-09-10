@@ -7,9 +7,11 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
 **Table of contents**
 
 - [Create something](#create-something)
+- [Publish (1st)](#publish-1st)
 - [Select it](#select-it)
+- [Publish (2nd)](#publish-2nd)
 - [Make it publishable](#make-it-publishable)
-- [Publish it](#publish)
+- [Publish (3rd)](#publish-3rd)
 - [Dissection](#dissection)
  - [Where did the publish go?](#where-did-the-publish-go)
  - [How it works](#how-it-works)
@@ -18,7 +20,7 @@ By the end of this page, sir, *you* will have made your first publish. Just foll
  - [Where did the naming convention come from?](#where-did-the-naming-convention-come-from)
 - [Conclusion](#conclusion)
 
-# Create something
+### Create something
 
 How about a cube.
 
@@ -34,9 +36,31 @@ from maya import cmds
 cmds.polyCube(name='myCube')
 ```
 
-# Select it
+### Publish (1st)
 
-*Select* is an important keyword in Pyblish. We'll get back to exactly what this means in more detail later, but for now all you need to know is that *selecting* in Pyblish means to specify what you would like to have published.
+Allright, let's try publishing.
+
+1. In your `File` menu
+2. Click `Publish`
+
+Or type the following:
+
+```python
+import pyblish.main
+pyblish.main.publish_all()
+```
+
+Hmm. You're cube should have been published by now, but instead you've got a message saying:
+
+```python
+# No instances found. # 
+```
+
+What is that all about? As it turns out, there are just a few more steps we'll need to take before the button will know of exactly what and how you would like to perform your publish.
+
+### Select it
+
+*Select* is an important keyword in Pyblish. To *Select*, in Pyblish, means to specify what you would like to have published.
 
 To select your cube, add it to a selection set.
 
@@ -57,7 +81,27 @@ If you didn't have `myCube` selected when you created the set, make sure to add 
 cmds.sets('myCube', addElement='MyCube')
 ```
 
-# Make it publishable
+### Publish (2nd)
+
+Allright, let's try that again.
+
+1. In your `File` menu
+2. Click `Publish`
+
+Or type the following:
+
+```python
+import pyblish.main
+pyblish.main.publish_all()
+```
+
+Hmm, we're still missing something.
+
+```python
+# No instances found. # 
+```
+
+### Make it publishable
 
 For Pyblish to know that *this* is what you would like to Publish, and nothing else, we need to tag the selection set. To tag it, add the following attributes and values.
 
@@ -100,9 +144,9 @@ cmds.setAttr('MyCube.family', 'demo.model', type='string')
 
 Now Pyblish will be able to distinguish between this set and any other set you might have.
 
-# Publish
+### Publish (3rd)
 
-Ok, the final step is to perform the publish!
+Third time's the charm, right?
 
 1. In your `File` menu
 2. Click `Publish`
@@ -122,15 +166,15 @@ pyblish.main.publish_all()
 # 	myCube
 ```
 
-Uh-oh. It looks like our Cube wasn't named according to the naming conventions. Let's try and remedy this. Currently, the naming convention is for everything you publish to always have a three-letter extension.
+Uh-oh. Looks like we've got a new error this time. By the looks of it, our Cube wasn't named according to the naming conventions. Let's try and remedy this. Currently, the naming convention is for everything you publish to always have a three-letter extension.
 
 1. Rename `myCube` to `myCube_GEO`
 2. Re-run the publish
 
-If everything went as it should, you should see a message in your script editor.
+You should now see this message in your script editor.
 
 ```bash
-pyblish.main: Finished successfully
+# Finished successfully #
 ```
 
 [chan]: http://download.autodesk.com/global/docs/maya2014/en_us/files/GUID-424694BA-019A-4D05-86EF-F9CD0A69D92C.htm
