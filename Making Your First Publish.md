@@ -272,8 +272,8 @@ Yes, this is a way for the instance to say "I'd like all plugins compatible with
 |               |      |               |
 | Instance      |      | Plugin        |
 |               |      |               |
-|    demo.model o      o demo.anim     |
-|               |\_____o demo.model    |
+|    demo.model o----->o demo.model    |
+|               |      o demo.anim     |
 |               |      o demo.rig      |
 |_______________|      |_______________|
 ```
