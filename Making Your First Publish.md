@@ -263,6 +263,17 @@ print cmds.getAttr('myCube_GEO.family')
 
 > "demo.model"?
 
+```python
+ _______________        _______________
+|               |      |               |
+| Instance      |      | Plugin        |
+|               |      |               |
+|    demo.model o      o demo.anim     |
+|               |\_____o demo.model    |
+|               |      o demo.rig      |
+|_______________|      |_______________|
+```
+
 Yes, this is a way for the instance to say "I'd like all plugins compatible with `demo.model` to process me". Each plugin is associated with at least one (1) family. In effect, the instance is processed by a number of plugins compatible with this family.
 
 > I'm confused..
