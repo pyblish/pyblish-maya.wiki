@@ -15,14 +15,31 @@ $ pip install pyblish-maya
 
 ### Installing the integration into Maya
 
-The next step is to expose the integration to Maya.
+The next step is to expose the integration to Maya. For this, you've got two options.
 
-```bash
+1. Append a `userSetup.py` to your PYTHONPATH
+
+ ```bash
 # Typically, the integration is located here
 c:\Python27\Lib\site-packages\pyblish_maya\pythonpath
 ```
 
-Append this path to your `PYTHONPATH`. See here for [help with modifying your environment][var]
+ Append this path to your `PYTHONPATH`. See here for [help with modifying your environment][var]
+
+2. Append to your own `userSetup.py`
+
+ ```bash
+# Typically located here:
+C:\Users\marcus\Documents\maya\scripts
+```
+
+ Append the following
+
+ ```python
+import pyblish_maya.lib
+pyblish_maya.lib.register_plugins()
+pyblish_maya.lib.add_to_filemenu()
+```
 
 [var]: https://github.com/abstractfactory/pyblish/wiki/Adding-an-environment-variable
 
