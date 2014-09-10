@@ -4,6 +4,24 @@
 
 You're probably burning with the desire to re-define selection, validation, extraction and conform all in one go, but let's stick with those baby steps and implement just one plugin!
 
+**Table of contents**
+
+- [Our plugin, the historian](#our-plugin-the-historian)
+- [A little strategy](#a-little-strategy)
+- [A look at the interface](#a-look-at-the-interface)
+- [Implementation](#implementation)
+- [We are family](#we-are-family)
+- [Adding host support](#adding-host-support)
+- [Saving your work](#saving-your-work)
+- [Running your plugin](#running-your-plugin)
+- [Registering your plugin](#registering-your-plugin)
+- [Trying that again](#trying-that-again)
+- [An error we've been waiting for](#an-error-weve-been-waiting-for)
+- [Conclusion](#conclusion)
+- [Persistently registering plugins](#persistently-registering-plugin)
+ - [Via the environment variable](#via-the-environment-variable)
+ - [Via configuration](#via-configuration)
+
 ### Our plugin, the historian
 
 We'll be continuing our journey from where the previous tutorial left off and validate our cube just a little bit more. This time, we'll make sure that it lives up to those quality standards and that it doesn't have any history left behind from modeling.
