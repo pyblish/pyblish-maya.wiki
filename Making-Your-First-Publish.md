@@ -258,7 +258,7 @@ Remember when Neo took the red pill and they were able to locate him amongst a f
 `family` is where things start getting interesting. The family is a critical element of Pyblish. It's a way of saying "*this* instance belongs to *this* group of plugins". If you look at the selection set in your scene from your Attribute Editor, under "Extra Attributes", you'll see that the family attribute has the value "demo.model".
 
 ```python
-print cmds.getAttr('myCube_GEO.family')
+print cmds.getAttr('MyCube.family')
 ```
 
 > "demo.model"?
