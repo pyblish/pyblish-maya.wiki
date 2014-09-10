@@ -2,9 +2,7 @@
 
 ### Installing Pyblish for Maya
 
-If you haven't already installed Pyblish, head on over the the [Pyblish installation guide][Pyblish] to get started.
-
-Once ready, run this.
+If you haven't already installed Pyblish, head on over the the [Pyblish installation guide][Pyblish] to get started. Once ready, run this.
 
 ```bash
 # Pyblish for Maya is a regular Python package on PyPI
