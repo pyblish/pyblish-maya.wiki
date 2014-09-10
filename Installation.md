@@ -1,12 +1,8 @@
 [[/images/maya-banner.jpg]]
 
-> Currently, Pyblish only works with Maya 2014 and upwards.
-
 ### Installing Pyblish for Maya
 
-If you haven't already installed Pyblish, head on over the the Pyblish installation guide to get started.
-
-- [Pyblish][]
+If you haven't already installed Pyblish, head on over the the [Pyblish installation guide][Pyblish] to get started.
 
 Once ready, run this.
 
@@ -15,19 +11,22 @@ Once ready, run this.
 $ pip install pyblish-maya
 ```
 
+> Currently, Pyblish only works with Maya 2014 and upwards.
+
 [Pyblish]: https://github.com/abstractfactory/pyblish/wiki/Installing
 
-### A technical mission
+### Installing the integration into Maya
 
-This next step is a little technical, but we're working on finding a more comfortable way of doing this for you. If you have any ideas, do contact us, but for now, we'll need you to add the path to a directory within the installation of Pyblish for Maya called `pythonpath` to your PYTHONPATH environment variable.
+The next step is to expose append the integration to Maya.
 
 ```bash
-# On Windows
-$ setx PYTHONPATH=%PYTHONPATH%;c:\Python27\Lib\site-packages\pyblish_maya\pythonpath
+# Typically, the integration is located here
+c:\Python27\Lib\site-packages\pyblish_maya\pythonpath
 ```
 
-> For help with adding environment variables on Windows, see here:
-http://www.computerhope.com/issues/ch000549.htm
+Append this path to your `PYTHONPATH`. See here for [help with modifying your environment][var]
+
+[var]: https://github.com/abstractfactory/pyblish/wiki/Adding-an-environment-variable
 
 ### Conclusion
 
