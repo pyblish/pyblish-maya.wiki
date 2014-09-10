@@ -291,14 +291,20 @@ You may have noticed that adding your custom path from Python isn't always an op
 
 At run-time, Pyblish will be looking within your environment for a variable called `PYBLISHPLUGINPATH`. Instead of registering a path via Python, you can add it to this comma-separated list of paths.
 
+> WARNING: setx is modifying your environment, use with care.
+
 ```bash
 # On Windows
-$ setx PYBLISHPLUGINPATH=%PYBLISHPLUGINPATH%;c:\my_plugins
+$ setx PYBLISHPLUGINPATH %PYBLISHPLUGINPATH%;c:\my_plugins
 ```
+
+For more help with modifying your environment, see [Adding a new environment variable][var]
 
 A benefit of environment variables is that it can be added to your application-launch procedure. For example, whenever you launch Maya, your "boot-strapper" could append plugins relevant to that application (*and current project!*) prior to it being run.
 
 A disadvantage however is that environment variables are local to your machine and may not always be the most maintainable solution.
+
+[var]: https://github.com/abstractfactory/pyblish/wiki/Adding-an-environment-variable
 
 #### Via configuration
 
