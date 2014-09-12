@@ -54,3 +54,35 @@ This is can be great for debugging if you ever get lost in the midst of paths. Y
 ```
 
 #### Custom paths via configuration
+
+But how do you actually add paths via configuration? If you head into the Python package, typically located here:
+
+```
+c:\Python27\Lib\site-packages\pyblish
+```
+
+And look within your `\backend` directory for a `config.yaml`. This file contains everything that can be configured about the internals of Pyblish, including plugin paths.
+
+**config.yaml**
+
+```yaml
+
+# Path template for commits. Available variables:
+#   pyblish: Absolute path to the main Pyblish package
+#   prefix: References "prefix" above
+#   date: Date at which publishing was initiated
+#   family: Family of current instance
+#   instance: Name of current instance
+#   user: Currently logged on user
+#
+# Note: Forward-slash will be substituted with OS-separator.
+#   E.g. on Windows that is \ and OSX is /
+commit_template: "{prefix}/{date}/{family}/{instance}"
+
+# You can add to this list with paths to your custom plugins.
+paths: 
+    - "{pyblish}/plugins"
+
+# Or your can append paths to the environment variable.
+paths_environment_variable: PYBLISHPLUGINPATH
+```
