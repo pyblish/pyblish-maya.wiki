@@ -7,7 +7,7 @@ Besides being completely driven by plug-in, Pyblish also provides options to be 
 - [Custom paths](#custom-paths)
  - [Via Python](#custom-paths-via-python)
  - [Via configuration](#custom-paths-via-configuration)
-  - [Configuration and its location](#Configuration-and-its-location)
+   - [Configuration and its location](#Configuration-and-its-location)
  - [Via environment](#custom-paths-via-environment)
 
 ### Custom paths
