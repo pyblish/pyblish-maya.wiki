@@ -50,6 +50,11 @@ This is can be great for debugging if you ever get lost in the midst of paths. Y
 >>> pyblish.backend.config
 >>> pyblish.backend.config.paths
 ['c:\my_configured_path']
+```
+
+Along with those added via the environment
+
+```python
 >>> import os
 >>> os.environ['PYBLISHPLUGINPATH']
 'c:\my_environment_path'
