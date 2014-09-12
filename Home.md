@@ -11,4 +11,4 @@ To get started with Pyblish, [see here][pyblish]. If you've already got Pyblish 
 - [[Tutorial 1 - Installing the integration|installation]]
 - [[Tutorial 2 - First publish|Making-Your-First-Publish]]
 - [[Tutorial 3 - First plugin|creating-your-first-plugin]]
-- [[Tutorial 4 - Configuring Pyblish|configuring-pyblish]]
+- [[Tutorial 4 - Where to go from here|where-to-go]]
