@@ -93,7 +93,7 @@ Information stored in this file will augment the default configuration of Pyblis
 
 ```yaml
 paths:
-    - "c:\my_configured_path"
+    - "c:/my_configured_path"
 ```
 
 Don't forget to also include the default path, if you are still interested in having them exposed to your pipeline.
@@ -101,7 +101,7 @@ Don't forget to also include the default path, if you are still interested in ha
 ```yaml
 paths:
     - "{pyblish}/plugins"
-    - "c:\my_configured_path"
+    - "c:/my_configured_path"
 ```
 
 ##### Configuration and its location
