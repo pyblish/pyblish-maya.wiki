@@ -16,7 +16,7 @@ The most important aspect of configuration is how you expose your plugins to you
 
 #### Custom paths via python
 
-Exposing plugins via Python is known as *registering paths* and can be done like this:
+Exposing plug-ins via Python is known as *registering paths* and can be done like this:
 
 ```python
 >>> import pyblish.backend.plugin
