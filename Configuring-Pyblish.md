@@ -66,23 +66,49 @@ And look within your `\backend` directory for a `config.yaml`. This file contain
 **config.yaml**
 
 ```yaml
-
-# Path template for commits. Available variables:
-#   pyblish: Absolute path to the main Pyblish package
-#   prefix: References "prefix" above
-#   date: Date at which publishing was initiated
-#   family: Family of current instance
-#   instance: Name of current instance
-#   user: Currently logged on user
-#
-# Note: Forward-slash will be substituted with OS-separator.
-#   E.g. on Windows that is \ and OSX is /
-commit_template: "{prefix}/{date}/{family}/{instance}"
-
-# You can add to this list with paths to your custom plugins.
 paths: 
     - "{pyblish}/plugins"
-
-# Or your can append paths to the environment variable.
-paths_environment_variable: PYBLISHPLUGINPATH
 ```
+
+In this YAML-formatted file you can see a rather odd looking path. This is the default plug-in path for Pyblish and points to an inner directory of the Python library called `plugins`. The curly-braces represents string-substitution; at run-time, this is replaced with the actual path to the Pyblish Python library.
+
+For a full view of this file, [look here][config]
+
+Ok, so you now know where paths are being configured, but it's best to avoid tampering with files within an actual library. Not only due to risk of losing your work if the library were to be reinstalled or updated.
+
+A better way is to augment this configuration with your own. This is where the `.pyblish` yaml file comes in.
+
+```
+c:\users\marcus\.pyblish
+```
+
+Information stored in this file will augment the default configuration of Pyblish. To add your own paths to this file, simply do what was done in the original.
+
+```yaml
+paths:
+    - "c:\my_configured_path"
+```
+
+Don't forget to also include the default path, if you are still interested in having them exposed to your pipeline.
+
+```yaml
+paths:
+    - "{pyblish}/plugins"
+    - "c:\my_configured_path"
+```
+
+##### Configuration and its location
+
+User-configuration defaults to your home-directory. With this, it is possible to maintain an overarching configuration on a shared drive that sym-links into each users home-directory.
+
+See [symlinking][] for more information.
+
+However it may be beneficial to provide an option for where Pyblish looks for its configuration. Feel free to drop us a line (or a pull-request) with any ideas.
+
+[symlinking]: http://www.howtogeek.com/howto/16226/complete-guide-to-symbolic-links-symlinks-on-windows-or-linux/
+[config]: https://github.com/abstractfactory/pyblish/blob/master/pyblish/backend/config.yaml
+
+### Custom paths via environment
+
+You may also inject plug-in paths directly into your environment. These will get picked up by Pyblish at run-time and augment any pre-existing paths already exposed via Python or configuration.
+
