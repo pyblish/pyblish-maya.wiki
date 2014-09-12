@@ -4,13 +4,15 @@
 
 Besides being completely driven by plug-in, Pyblish also provides options to be configured further. Primarily in the form of exposing the various plug-ins to your various circumstances, such as some only being available from within one project and not others to being available to everyone throughout your organisation. You can do those things, let's find out how.
 
+- [Custom paths](#custom-paths)
+ - [Via Python](#custom-paths-via-python)
+ - [Via configuration](#custom-paths-via-configuration)
+  - [Configuration and its location](#Configuration-and-its-location)
+ - [Via environment](#custom-paths-via-environment)
+
 ### Custom paths
 
 The most important aspect of configuration is how you expose your plugins to your pipeline. As mentioned in [[the previous tutorial|Creating-Your-First-Plugin]], paths have three levels of configuration, each with its own benefits and disadvantages.
-
-- [Via Python](#custom-paths-via-python)
-- [Via the PYBLISHPLUGINPATH](#via-the-environment-variable)
-- [Via configuration](#via-configuration)
 
 #### Custom paths via python
 
@@ -111,4 +113,3 @@ However it may be beneficial to provide an option for where Pyblish looks for it
 ### Custom paths via environment
 
 You may also inject plug-in paths directly into your environment. These will get picked up by Pyblish at run-time and augment any pre-existing paths already exposed via Python or configuration.
-
