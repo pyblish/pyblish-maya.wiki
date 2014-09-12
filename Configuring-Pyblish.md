@@ -2,7 +2,7 @@
 
 # Configuring Pyblish
 
-Besides being completely driven by plug-in, Pyblish also provides options to be configured further. Primarily in the form of exposing the various plug-ins to your various circumstances, such as some only being available from within one project and not others to being available to everyone throughout your organisation. You can do those things, let's find out how.
+Besides being completely driven by plug-in, Pyblish also provides options to be configured further. Primarily in the form of exposing the various plug-ins to your various circumstances. You can do that, let's find out how.
 
 - [Custom paths](#custom-paths)
  - [Via Python](#custom-paths-via-python)
