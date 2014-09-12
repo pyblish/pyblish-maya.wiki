@@ -79,7 +79,7 @@ paths:
 
 In this YAML-formatted file you can see a rather odd looking path. This is the default plug-in path for Pyblish and points to an inner directory of the Python library called `plugins`. The curly-braces represents string-substitution; at run-time, this is replaced with the actual path to the Pyblish Python library.
 
-For a full view of this file, [look here][config]
+- For a full view of this file, [see here][config].
 
 Ok, so you now know where paths are being configured, but it's best to avoid tampering with files within an actual library. Not only due to risk of losing your work if the library were to be reinstalled or updated.
 
