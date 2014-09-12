@@ -1,6 +1,4 @@
-Now that you've completed the tutorials, take a moment to congratulate yourself. :)
-
-And then, head on over the the main documentation to learn more about Pyblish. 
+Now that you've completed the tutorials, take a moment to congratulate yourself. And then, head on over the the main documentation to learn more about Pyblish. 
 
 - [Configuring Pyblish][config]
 - [Mocking Pyblish][mock]
