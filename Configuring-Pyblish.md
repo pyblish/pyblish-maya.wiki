@@ -108,7 +108,7 @@ paths:
 
 User-configuration defaults to your home-directory. With this, it is possible to maintain an overarching configuration on a shared drive that sym-links into each users home-directory.
 
-See [symlinking][] for more information.
+- See [symlinking][] for more information.
 
 However it may be beneficial to provide an option for where Pyblish looks for its configuration. Feel free to drop us a line (or a pull-request) with any ideas.
 
