@@ -118,3 +118,20 @@ However it may be beneficial to provide an option for where Pyblish looks for it
 ### Custom paths via environment
 
 You may also inject plug-in paths directly into your environment. These will get picked up by Pyblish at run-time and augment any pre-existing paths already exposed via Python or configuration.
+
+This is particularly helpful if you launch processes via a [wrapper][], which you can configure to append plugins relevant to your particular project.
+
+```python
+import os
+import subprocess
+
+custom_environment = os.environ.copy()
+custom_environment['PYBLISHPLUGINPATH'] = "c:\spiderman_plugins"
+
+subprocess.Popen('maya', env=custom_environment)
+```
+
+- See also [Python subprocess/Popen with a modified environment][env]
+
+[env]: http://stackoverflow.com/questions/2231227/python-subprocess-popen-with-a-modified-environment
+[wrapper]: https://github.com/abstractfactory/pyblish/wiki/Glossary#wrapperbootstrapper
