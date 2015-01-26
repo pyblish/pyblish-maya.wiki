@@ -36,9 +36,8 @@ C:\Users\marcus\Documents\maya\scripts
  Append the following
 
  ```python
-import pyblish_maya.lib
-pyblish_maya.lib.register_plugins()
-pyblish_maya.lib.add_to_filemenu()
+import pyblish_maya
+pyblish_maya.setup()
 ```
 
 [var]: https://github.com/abstractfactory/pyblish/wiki/Adding-an-environment-variable
