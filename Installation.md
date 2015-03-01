@@ -2,14 +2,11 @@
 
 ### Installing Pyblish for Maya
 
-If you haven't already installed Pyblish, head on over the the [Pyblish installation guide][Pyblish] to get started. Once ready, run this.
-
 ```bash
 # Pyblish for Maya is a regular Python package on PyPI
 $ pip install pyblish-maya
 ```
 
-> Currently, Pyblish only works with Maya 2014 and upwards.
 
 [Pyblish]: https://github.com/abstractfactory/pyblish/wiki/Installing
 
