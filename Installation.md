@@ -2,11 +2,11 @@
 
 ### Installing Pyblish for Maya
 
+Pyblish depends on having PyQt5 installed for Python 2.7. See [here](https://github.com/pyqt/python-qt5/wiki/Installation) for instructions on how to install PyQt5.
+
 ```bash
-# Pyblish for Maya is a regular Python package on PyPI
 $ pip install pyblish-maya
 ```
-
 
 [Pyblish]: https://github.com/abstractfactory/pyblish/wiki/Installing
 
