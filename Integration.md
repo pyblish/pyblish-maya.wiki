@@ -4,6 +4,16 @@ This page will walk you through integrating Pyblish with Autodesk Maya.
 <br>
 <br>
 
+### Prerequisities
+
+Make sure you have installed Pyblish before continuing.
+
+- See [Installing Pyblish](https://github.com/pyblish/pyblish/wiki/Installation)
+
+<br>
+<br>
+<br>
+
 ### Introduction
 
 The integration comes in the form of a menu-item called *"Publish"*, located directly under `File`.
