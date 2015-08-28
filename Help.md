@@ -10,5 +10,3 @@ sys.path.insert(0, pyblish_path)
 
 import pyblish_maya
 ```
-
-> If you installed a distribution, replace `x` with the name of your distribution. For example, `win` or `osx`.
