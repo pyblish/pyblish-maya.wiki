@@ -5,7 +5,7 @@ This can happen when Pyblish hasn't been set-up correctly to your `PYTHONPATH`, 
 ```python
 import sys
 
-pyblish_path = r"/path/to/pyblish-x/python"
+pyblish_path = r"/path/to/pyblish-maya/pyblish_maya/pythonpath"
 sys.path.insert(0, pyblish_path)
 
 import pyblish_maya
